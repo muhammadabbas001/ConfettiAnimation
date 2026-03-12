@@ -8,14 +8,16 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @State private var confettiCounter = 0
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ZStack {
+            Button("Start") {
+                confettiCounter += 1
+            }
+            .confetti(counter: $confettiCounter)
         }
-        .padding()
     }
 }
 
