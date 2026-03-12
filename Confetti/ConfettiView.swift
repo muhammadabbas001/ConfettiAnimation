@@ -68,18 +68,7 @@ struct ConfettiView: View {
             .ignoresSafeArea()
         }
         .onAppear {
-            if preloadedTextures.isEmpty {
-                let initialImages = images.isEmpty ? [AMImage(named: "ribbon")!] : images
-                preloadedTextures = initialImages.map { SKTexture(image: $0) }
-                SKTexture.preload(preloadedTextures) {
-                    let dummyEmitter = SKEmitterNode()
-                    dummyEmitter.particleTexture = preloadedTextures.first
-                    dummyEmitter.particleBirthRate = 0
-                    dummyEmitter.numParticlesToEmit = 0
-                    dummyEmitter.particleLifetime = 0
-                    emitterScene.addChild(dummyEmitter)
-                }
-            }
+            preloadTextures()
         }
         .onChange(of: counter) { newValue in
             if newValue > 0 {
@@ -90,6 +79,21 @@ struct ConfettiView: View {
 }
 
 extension ConfettiView {
+    func preloadTextures() {
+        if preloadedTextures.isEmpty {
+            let initialImages = images.isEmpty ? [AMImage(named: "ribbon")!] : images
+            preloadedTextures = initialImages.map { SKTexture(image: $0) }
+            SKTexture.preload(preloadedTextures) {
+                let dummyEmitter = SKEmitterNode()
+                dummyEmitter.particleTexture = preloadedTextures.first
+                dummyEmitter.particleBirthRate = 0
+                dummyEmitter.numParticlesToEmit = 0
+                dummyEmitter.particleLifetime = 0
+                emitterScene.addChild(dummyEmitter)
+            }
+        }
+    }
+
     func createEmitter(
         angle: CGFloat,
         colors: [UIColor],
