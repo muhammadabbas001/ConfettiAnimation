@@ -15,7 +15,7 @@ struct ConfettiViewModifier: ViewModifier {
     var size: CGSize = CGSize(width: 25, height: 25)
     var scale: CGFloat = 0.3
     var numToEmitRange: ClosedRange<Int> = 10...20
-    var images: [UIImage] = [AMImage(named: "ribbon")!]
+    var images: [UIImage] = [AMImage(named: "rectangle")!]
     
     public func body(content: Content) -> some View {
         ZStack {

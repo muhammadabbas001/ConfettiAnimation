@@ -26,7 +26,7 @@ extension View {
         size: CGSize = CGSize(width: 25, height: 25),
         scale: CGFloat = 0.3,
         numToEmitRange: ClosedRange<Int> = 10...20,
-        images: [UIImage] = [AMImage(named: "ribbon")!]
+        images: [UIImage] = [AMImage(named: "rectangle")!]
     ) -> some View {
         self.modifier(ConfettiViewModifier(counter: counter, angle: angle, colors: colors, size: size, scale: scale, numToEmitRange: numToEmitRange, images: images))
     }

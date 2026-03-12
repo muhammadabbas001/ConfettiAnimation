@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "ribon.png",
+      "filename" : "Vector 60.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "ribon 1.png",
+      "filename" : "Vector 60@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "ribon 2.png",
+      "filename" : "Vector 60@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
