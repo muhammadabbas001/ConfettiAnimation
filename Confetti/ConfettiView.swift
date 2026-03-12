@@ -27,6 +27,7 @@ struct TransparentSpriteView: UIViewRepresentable {
 struct ConfettiView: View {
     @State private var emitterScene: SKScene
     @State private var emitters: [SKEmitterNode]
+    @State private var preloadedTextures: [SKTexture] = []
     
     @Binding var counter: Int
     
@@ -66,9 +67,23 @@ struct ConfettiView: View {
             TransparentSpriteView(scene: emitterScene)
             .ignoresSafeArea()
         }
+        .onAppear {
+            if preloadedTextures.isEmpty {
+                let initialImages = images.isEmpty ? [AMImage(named: "ribbon")!] : images
+                preloadedTextures = initialImages.map { SKTexture(image: $0) }
+                SKTexture.preload(preloadedTextures) {
+                    let dummyEmitter = SKEmitterNode()
+                    dummyEmitter.particleTexture = preloadedTextures.first
+                    dummyEmitter.particleBirthRate = 0
+                    dummyEmitter.numParticlesToEmit = 0
+                    dummyEmitter.particleLifetime = 0
+                    emitterScene.addChild(dummyEmitter)
+                }
+            }
+        }
         .onChange(of: counter) { newValue in
             if newValue > 0 {
-                createEmitter(angle: angle, colors: colors, size: size, scale: scale, numToEmitRange: numToEmitRange, images: images)
+                createEmitter(angle: angle, colors: colors, size: size, scale: scale, numToEmitRange: numToEmitRange, textures: preloadedTextures)
             }
         }
     }
@@ -81,19 +96,14 @@ extension ConfettiView {
         size: CGSize,
         scale: CGFloat,
         numToEmitRange: ClosedRange<Int>,
-        images: [UIImage]
+        textures: [SKTexture]
     ) {
         emitters.removeAll()
         for index in 0...colors.count-1 {
             let particleEmitter = SKEmitterNode()
-            var particleImage: UIImage
+            let particleTexture = textures.randomElement()
 
-            if images.isEmpty {
-                particleImage = AMImage(named: "ribbon")!
-            } else {
-                particleImage = images.randomElement()!
-            }
-            particleEmitter.particleTexture = SKTexture(image: particleImage)
+            particleEmitter.particleTexture = particleTexture
             particleEmitter.particleColor = colors[index]
             particleEmitter.particleColorSequence = nil
             particleEmitter.particleBirthRate = 20
